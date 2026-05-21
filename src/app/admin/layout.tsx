@@ -30,7 +30,19 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
 
   return (
     <div className="container" style={{ paddingTop: '0' }}>
-      <nav className="glass-panel" style={{ 
+      {/* Mobile Top Header */}
+      <header className="nav-mobile-header">
+        <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
+          <Stethoscope size={24} color="var(--primary)" />
+          <h1 style={{ fontSize: '1.25rem', fontWeight: 700, color: 'var(--primary)', margin: 0 }}>MedWeb Admin</h1>
+        </div>
+        <button onClick={handleLogout} style={{ background: 'transparent', border: 'none', color: 'var(--text-muted)', cursor: 'pointer' }}>
+          <LogOut size={20} />
+        </button>
+      </header>
+
+      {/* Desktop Navigation */}
+      <nav className="glass-panel nav-desktop" style={{ 
         display: 'flex', 
         justifyContent: 'space-between', 
         alignItems: 'center', 
@@ -136,7 +148,33 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
           </button>
         </div>
       </nav>
+
       {children}
+
+      {/* Mobile Floating Action Button (Scan QR) */}
+      <button className="fab-mobile" onClick={() => router.push('/admin/scan')}>
+        <Scan size={24} />
+      </button>
+
+      {/* Mobile Bottom Navigation */}
+      <nav className="nav-mobile-bottom">
+        <Link href="/admin/dashboard" className={`nav-mobile-link ${pathname === '/admin/dashboard' ? 'active' : ''}`}>
+          <LayoutDashboard size={20} />
+          <span>Dashboard</span>
+        </Link>
+        <Link href="/admin/scan" className={`nav-mobile-link ${pathname === '/admin/scan' ? 'active' : ''}`}>
+          <Scan size={20} />
+          <span>Scan QR</span>
+        </Link>
+        <Link href="/admin/talks" className={`nav-mobile-link ${pathname === '/admin/talks' ? 'active' : ''}`}>
+          <CalendarDays size={20} />
+          <span>Schedule</span>
+        </Link>
+        <Link href="/admin/subadmins" className={`nav-mobile-link ${pathname === '/admin/subadmins' ? 'active' : ''}`}>
+          <Users size={20} />
+          <span>Admins</span>
+        </Link>
+      </nav>
     </div>
   );
 }

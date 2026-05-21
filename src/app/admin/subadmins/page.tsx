@@ -63,7 +63,7 @@ export default function SubAdminsPage() {
     <div>
       <h2 style={{ marginBottom: '1.5rem' }}>Manage Admins</h2>
 
-      <div style={{ display: 'grid', gridTemplateColumns: isSuperAdmin ? '1fr 2fr' : '1fr', gap: '2rem' }}>
+      <div className="admin-grid" style={{ '--admin-grid-cols': isSuperAdmin ? '1fr 2fr' : '1fr' } as React.CSSProperties}>
         {isSuperAdmin && (
           <div className="glass-panel" style={{ padding: '2rem', height: 'fit-content' }}>
             <h3 style={{ marginBottom: '1.5rem', display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
@@ -99,9 +99,11 @@ export default function SubAdminsPage() {
           </div>
         )}
 
-        <div className="glass-panel" style={{ overflowX: 'auto', padding: '1.5rem' }}>
+        <div className="glass-panel" style={{ padding: '1.5rem' }}>
           <h3 style={{ marginBottom: '1rem' }}>Admin List</h3>
-          <table>
+          
+          <div className="desktop-table">
+            <table>
             <thead>
               <tr>
                 <th>Name</th>
@@ -162,6 +164,65 @@ export default function SubAdminsPage() {
               )}
             </tbody>
           </table>
+          </div>
+
+          <div className="mobile-cards">
+            {admins.map((admin) => {
+              const isUserRow = currentUser?.email === admin.email;
+              const isSuper = admin.role === 'Super admin';
+              
+              return (
+                <div key={admin.id} style={{ 
+                  background: 'var(--surface-container, #19202d)', 
+                  borderRadius: '0.75rem', 
+                  padding: '1rem', 
+                  border: '1px solid rgba(132, 148, 142, 0.3)', 
+                  display: 'flex', 
+                  flexDirection: 'column', 
+                  gap: '0.75rem', 
+                  position: 'relative', 
+                  overflow: 'hidden' 
+                }}>
+                  {isSuper && <div style={{ position: 'absolute', left: 0, top: 0, bottom: 0, width: '4px', background: 'var(--primary)' }}></div>}
+                  <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start' }}>
+                    <div style={{ display: 'flex', flexDirection: 'column', gap: '0.25rem', width: '100%', paddingRight: '1rem', paddingLeft: isSuper ? '0.5rem' : '0' }}>
+                      <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
+                        <h4 style={{ fontSize: '1rem', fontWeight: 700, color: isSuper ? 'var(--primary)' : 'var(--text-main)', margin: 0 }}>{admin.name}</h4>
+                        {isUserRow && (
+                          <span style={{ padding: '0.125rem 0.375rem', borderRadius: '4px', background: 'var(--surface-bright, #333948)', color: 'var(--text-muted)', fontSize: '0.625rem', fontWeight: 700 }}>YOU</span>
+                        )}
+                      </div>
+                      <span style={{ fontSize: '0.875rem', color: 'var(--text-muted)', whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis', width: '100%' }}>{admin.email}</span>
+                    </div>
+                    <span style={{ 
+                      padding: '0.25rem 0.5rem', 
+                      borderRadius: '6px', 
+                      background: isSuper ? 'rgba(77, 254, 212, 0.1)' : 'rgba(255, 186, 103, 0.1)', 
+                      border: `1px solid ${isSuper ? 'rgba(77, 254, 212, 0.2)' : 'rgba(255, 186, 103, 0.2)'}`, 
+                      color: isSuper ? 'var(--primary)' : 'var(--tertiary-container, #ffba67)', 
+                      fontSize: '0.625rem', 
+                      fontWeight: 700, 
+                      letterSpacing: '0.05em', 
+                      marginTop: '0.25rem',
+                      flexShrink: 0
+                    }}>
+                      {isSuper ? 'SUPER' : 'SUB'}
+                    </span>
+                  </div>
+                  {!isSuper && isSuperAdmin && (
+                    <div style={{ paddingTop: '0.75rem', marginTop: '0.25rem', borderTop: '1px solid rgba(132, 148, 142, 0.3)', display: 'flex', justifyContent: 'flex-end' }}>
+                      <button onClick={() => handleDelete(admin.id)} style={{ display: 'flex', alignItems: 'center', gap: '0.375rem', padding: '0.375rem 0.75rem', borderRadius: '0.5rem', color: 'var(--danger)', background: 'rgba(255, 180, 171, 0.1)', border: 'none', cursor: 'pointer', fontSize: '0.75rem', fontWeight: 700 }}>
+                        <Trash2 size={16} /> Delete
+                      </button>
+                    </div>
+                  )}
+                </div>
+              );
+            })}
+            {admins.length === 0 && (
+              <div style={{ textAlign: 'center', padding: '2rem', color: 'var(--text-muted)' }}>No admins found.</div>
+            )}
+          </div>
         </div>
       </div>
     </div>

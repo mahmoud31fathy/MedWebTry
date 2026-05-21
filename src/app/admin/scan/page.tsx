@@ -93,15 +93,15 @@ export default function ScanPage() {
   };
 
   return (
-    <div style={{ maxWidth: '900px', margin: '0 auto', paddingBottom: '3rem' }}>
+    <div style={{ maxWidth: '900px', margin: '0 auto', paddingBottom: '5rem', width: '100%' }}>
       <div style={{ textAlign: 'center', marginBottom: '2.5rem' }}>
-        <h1 className="hero-title" style={{ fontSize: '2.5rem', marginBottom: '0.5rem' }}>QR Ticket Verification</h1>
-        <p style={{ color: 'var(--text-muted)' }}>Scan attendee tickets to verify their event registration.</p>
+        <h1 className="hero-title" style={{ fontSize: 'clamp(1.5rem, 5vw, 2.5rem)', marginBottom: '0.5rem', lineHeight: 1.2 }}>QR Ticket Verification</h1>
+        <p style={{ color: 'var(--text-muted)', fontSize: 'clamp(0.875rem, 3vw, 1rem)', maxWidth: '400px', margin: '0 auto' }}>Scan attendee tickets to verify their event registration.</p>
       </div>
 
-      <div style={{ display: 'flex', gap: '2rem', flexWrap: 'wrap', justifyContent: 'center', alignItems: 'flex-start' }}>
+      <div style={{ display: 'flex', gap: '2rem', flexWrap: 'wrap', justifyContent: 'center', alignItems: 'flex-start', width: '100%' }}>
         {/* Scanner Panel */}
-        <div className="glass-panel" style={{ flex: '1 1 450px', maxWidth: '500px', padding: '1.5rem', position: 'relative' }}>
+        <div className="glass-panel" style={{ flex: '1 1 100%', maxWidth: '500px', padding: '1.5rem', position: 'relative', minHeight: '400px', display: 'flex', flexDirection: 'column' }}>
           <div 
             style={{ 
               position: 'relative', 
@@ -118,12 +118,12 @@ export default function ScanPage() {
 
             {/* Overlays are now siblings to the scanner container, not children */}
             {!isScanning && status === 'idle' && (
-              <div style={{ position: 'absolute', inset: 0, display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', backgroundColor: 'rgba(15, 23, 42, 0.8)', zIndex: 10 }}>
-                <div style={{ padding: '2rem', borderRadius: '50%', background: 'rgba(59, 130, 246, 0.1)', marginBottom: '1.5rem' }}>
-                  <Camera size={48} color="var(--primary)" />
+              <div style={{ position: 'absolute', inset: 0, display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', backgroundColor: 'rgba(15, 23, 42, 0.8)', backdropFilter: 'blur(4px)', zIndex: 10 }}>
+                <div className="pulse-border" style={{ width: '96px', height: '96px', borderRadius: '50%', background: 'var(--surface-container-highest)', border: '1px solid var(--border-color)', display: 'flex', alignItems: 'center', justifyContent: 'center', marginBottom: '1.5rem', boxShadow: '0 20px 25px -5px rgba(0, 0, 0, 0.5)' }}>
+                  <Camera size={40} color="var(--primary)" />
                 </div>
-                <p style={{ color: 'white', fontWeight: 500 }}>Scanner is Ready</p>
-                <p style={{ color: 'var(--text-muted)', fontSize: '0.875rem' }}>Click the button below to activate camera</p>
+                <h3 style={{ color: 'white', fontWeight: 600, fontSize: '1.25rem', marginBottom: '0.5rem' }}>Scanner is Ready</h3>
+                <p style={{ color: 'var(--text-muted)', fontSize: '0.875rem', textAlign: 'center', maxWidth: '250px' }}>Click the button below to activate the camera and begin scanning.</p>
               </div>
             )}
             
@@ -135,28 +135,32 @@ export default function ScanPage() {
             )}
           </div>
           
-          <button 
-            onClick={isScanning ? stopScanner : startScanner}
-            disabled={status === 'loading'}
-            className="btn"
-            style={{ 
-              width: '100%', 
-              marginTop: '1.5rem', 
-              height: '3.5rem',
-              display: 'flex', 
-              alignItems: 'center', 
-              justifyContent: 'center', 
-              gap: '0.75rem',
-              fontSize: '1.125rem',
-              fontWeight: 600,
-              background: isScanning ? 'rgba(239, 68, 68, 0.1)' : 'var(--primary)',
-              color: isScanning ? 'var(--danger)' : 'white',
-              border: isScanning ? '1px solid var(--danger)' : 'none'
-            }}
-          >
-            {isScanning ? <CameraOff size={22} /> : <Camera size={22} />}
-            {isScanning ? 'Stop Scanner' : 'Start Scanning'}
-          </button>
+          <div className="scanner-action-container">
+            <button 
+              onClick={isScanning ? stopScanner : startScanner}
+              disabled={status === 'loading'}
+              className="btn"
+              style={{ 
+                width: '100%', 
+                height: '3.5rem',
+                display: 'flex', 
+                alignItems: 'center', 
+                justifyContent: 'center', 
+                gap: '0.75rem',
+                fontSize: '1.125rem',
+                fontWeight: 700,
+                background: isScanning ? 'rgba(239, 68, 68, 0.1)' : 'var(--primary)',
+                color: isScanning ? 'var(--danger)' : 'var(--on-primary)',
+                border: isScanning ? '1px solid var(--danger)' : 'none',
+                boxShadow: isScanning ? 'none' : '0 4px 20px rgba(77, 254, 212, 0.3)',
+                borderRadius: '0.75rem',
+                transition: 'all 0.3s ease'
+              }}
+            >
+              {isScanning ? <CameraOff size={22} /> : <Camera size={22} />}
+              {isScanning ? 'Stop Scanner' : 'Start Scanning'}
+            </button>
+          </div>
         </div>
 
         {/* Status Panel */}
@@ -208,6 +212,34 @@ export default function ScanPage() {
         @keyframes fadeIn {
           from { opacity: 0; transform: translateY(10px); }
           to { opacity: 1; transform: translateY(0); }
+        }
+        .pulse-border {
+          animation: pulse-border 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+        }
+        @keyframes pulse-border {
+          0%, 100% {
+            box-shadow: 0 0 0 0px rgba(77, 254, 212, 0);
+          }
+          50% {
+            box-shadow: 0 0 0 8px rgba(77, 254, 212, 0.2);
+          }
+        }
+        
+        .scanner-action-container {
+          margin-top: 1.5rem;
+          width: 100%;
+        }
+
+        @media (max-width: 768px) {
+          .scanner-action-container {
+            position: fixed;
+            bottom: 5rem;
+            left: 0;
+            right: 0;
+            padding: 0 1rem;
+            z-index: 40;
+            margin-top: 0;
+          }
         }
       `}</style>
     </div>

@@ -19,15 +19,28 @@ export default function ThemeToggle() {
   };
 
   return (
-    <button
-      onClick={toggleTheme}
-      style={{
-        position: 'fixed',
-        bottom: '2rem',
-        right: '2rem',
-        width: '56px',
-        height: '56px',
-        borderRadius: '50%',
+    <>
+      <style>{`
+        .theme-toggle-btn {
+          bottom: 2rem;
+          right: 2rem;
+        }
+        @media (max-width: 900px) {
+          .theme-toggle-btn {
+            bottom: 10rem;
+            right: 1rem;
+            width: 3.5rem !important;
+            height: 3.5rem !important;
+          }
+        }
+      `}</style>
+      <button
+        onClick={toggleTheme}
+        style={{
+          position: 'fixed',
+          width: '56px',
+          height: '56px',
+          borderRadius: '50%',
         background: 'var(--primary)',
         color: 'white',
         border: 'none',
@@ -43,7 +56,8 @@ export default function ThemeToggle() {
       onMouseOver={(e) => e.currentTarget.style.transform = 'scale(1.1) rotate(15deg)'}
       onMouseOut={(e) => e.currentTarget.style.transform = 'scale(1) rotate(0deg)'}
     >
-      {theme === 'light' ? <Moon size={24} /> : <Sun size={24} />}
-    </button>
+        {theme === 'light' ? <Moon size={24} /> : <Sun size={24} />}
+      </button>
+    </>
   );
 }

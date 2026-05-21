@@ -63,7 +63,7 @@ export default function Dashboard() {
 
   return (
     <div style={{ animation: 'fadeIn 0.5s ease-out' }}>
-      <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '2.5rem' }}>
+      <div className="dashboard-header">
         <div>
           <h2 style={{ fontSize: '2.5rem', fontWeight: 800, color: 'var(--text-main)', marginBottom: '0.5rem' }}>
             MedWeb <span style={{ color: 'var(--primary)' }}>Dashboard</span>
@@ -73,12 +73,12 @@ export default function Dashboard() {
         <button onClick={loadData} className="btn" style={{ padding: '0.6rem 1.2rem' }}>Refresh Data</button>
       </div>
 
-      <div style={{ display: 'grid', gridTemplateColumns: '1fr 350px', gap: '2rem', alignItems: 'start' }}>
+      <div className="dashboard-layout">
         {/* Main Content Area */}
         <div style={{ display: 'flex', flexDirection: 'column', gap: '2rem' }}>
           
           <div className="card-grid">
-            <div className="glass-panel stat-card" style={{ borderLeft: '4px solid var(--primary)' }}>
+            <div className="glass-panel stat-card stat-card-total" style={{ borderLeft: '4px solid var(--primary)' }}>
               <Users size={32} color="var(--primary)" style={{ marginBottom: '1.25rem', opacity: 0.8 }} />
               <div className="stat-value">{data.totalRegistered || 0}</div>
               <div style={{ color: 'var(--text-muted)', fontWeight: 600, textTransform: 'uppercase', fontSize: '0.8rem', letterSpacing: '1px' }}>Total Registered</div>
@@ -103,7 +103,7 @@ export default function Dashboard() {
             
             <div className="glass-panel" style={{ overflow: 'hidden', borderRadius: '20px' }}>
               <div style={{ overflowX: 'auto' }}>
-                <table style={{ margin: 0 }}>
+                <table className="responsive-table" style={{ margin: 0 }}>
                   <thead style={{ background: 'rgba(13, 148, 136, 0.05)' }}>
                     <tr>
                       <th style={{ padding: '1.5rem' }}>Attendee Name</th>
@@ -117,22 +117,30 @@ export default function Dashboard() {
                     {data.attendees && data.attendees.length > 0 ? (
                       data.attendees.map((attendee: any) => (
                         <tr key={attendee.id} style={{ transition: 'background 0.2s' }}>
-                          <td style={{ padding: '1.25rem 1.5rem' }}>
+                          <td className="td-attendee" data-label="Attendee Name" style={{ padding: '1.25rem 1.5rem' }}>
                             <div style={{ fontWeight: 700, color: 'var(--text-main)', fontSize: '1.05rem' }}>{attendee.name}</div>
+                            <div className="mobile-status-inline">
+                              <span style={{ fontSize: '0.8rem', color: 'var(--text-muted)' }}>
+                                {attendee.scannedAt ? new Date(attendee.scannedAt).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }) : '—'}
+                              </span>
+                              <span className={`badge ${attendee.attended ? 'badge-success' : 'badge-pending'}`} style={{ padding: '0.2rem 0.5rem', fontSize: '0.65rem' }}>
+                                {attendee.attended ? 'COMPLETED' : 'AWAITING'}
+                              </span>
+                            </div>
                           </td>
-                          <td style={{ padding: '1.25rem 1.5rem' }}>
+                          <td className="td-contact" data-label="Contact Info" style={{ padding: '1.25rem 1.5rem' }}>
                             <div style={{ color: 'var(--text-muted)', fontSize: '0.9rem' }}>{attendee.email}</div>
                             <div style={{ color: 'var(--text-muted)', fontSize: '0.8rem', opacity: 0.7 }}>{attendee.phone || 'No phone'}</div>
                           </td>
-                          <td style={{ padding: '1.25rem 1.5rem' }}>
+                          <td className="td-status" data-label="Clinical Status" style={{ padding: '1.25rem 1.5rem' }}>
                             <span className={`badge ${attendee.attended ? 'badge-success' : 'badge-pending'}`}>
                               {attendee.attended ? 'COMPLETED' : 'AWAITING'}
                             </span>
                           </td>
-                          <td style={{ padding: '1.25rem 1.5rem', color: 'var(--text-muted)', fontSize: '0.9rem', fontWeight: 500 }}>
+                          <td className="td-time" data-label="Check-in Time" style={{ padding: '1.25rem 1.5rem', color: 'var(--text-muted)', fontSize: '0.9rem', fontWeight: 500 }}>
                             {attendee.scannedAt ? new Date(attendee.scannedAt).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }) : '—'}
                           </td>
-                          <td style={{ padding: '1.25rem 1.5rem', textAlign: 'right' }}>
+                          <td className="td-manage" style={{ padding: '1.25rem 1.5rem', textAlign: 'right' }}>
                             <button 
                               onClick={() => handleDelete(attendee.id)} 
                               className="btn-danger"
@@ -142,10 +150,13 @@ export default function Dashboard() {
                                 background: 'transparent',
                                 border: '1px solid var(--danger)',
                                 color: 'var(--danger)',
-                                borderRadius: '8px'
+                                borderRadius: '8px',
+                                display: 'flex',
+                                alignItems: 'center',
+                                justifyContent: 'center'
                               }}
                             >
-                              <Trash2 size={14} style={{ marginRight: '4px' }} /> Remove
+                              <Trash2 size={14} style={{ marginRight: '4px' }} /> <span>Remove</span>
                             </button>
                           </td>
                         </tr>

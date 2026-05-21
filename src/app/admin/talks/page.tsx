@@ -216,7 +216,7 @@ export default function TalksPage() {
         {error && <div style={{ background: 'rgba(239, 68, 68, 0.2)', color: 'var(--danger)', padding: '1rem', borderRadius: '8px', marginBottom: '1.5rem' }}>{error}</div>}
 
         <form onSubmit={handleAddTalk}>
-          <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '1.5rem' }}>
+          <div className="form-grid">
             <div className="input-group">
               <label>Talk Title / Topic</label>
               <input
@@ -242,7 +242,7 @@ export default function TalksPage() {
             </div>
           </div>
 
-          <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '1.5rem' }}>
+          <div className="form-grid">
             <div className="input-group">
               <label>Location / Hall</label>
               <input
@@ -490,8 +490,8 @@ export default function TalksPage() {
                 </button>
               </div>
             ) : (
-              <div style={{ display: 'flex', gap: '1rem', alignItems: 'center' }}>
-                <div style={{ position: 'relative', flex: 1 }}>
+              <div className="upload-group">
+                <div style={{ position: 'relative', flex: 1, width: '100%' }}>
                   <input
                     type="file"
                     accept="image/*"
@@ -534,70 +534,74 @@ export default function TalksPage() {
         {talks.length === 0 ? (
           <p style={{ color: 'var(--text-muted)' }}>No talks scheduled yet.</p>
         ) : (
-          <div style={{ overflowX: 'auto' }}>
-            <table>
-              <thead>
-                <tr>
-                  <th>Topic</th>
-                  <th>Speaker</th>
-                  <th>Location</th>
-                  <th>Time</th>
-                  <th>Poster</th>
-                  <th>Notified?</th>
-                  <th>Actions</th>
-                </tr>
-              </thead>
-              <tbody>
-                {talks.map(talk => (
-                  <tr key={talk.id}>
-                    <td style={{ fontWeight: 500, color: 'white' }}>{talk.title}</td>
-                    <td>{talk.speaker}</td>
-                    <td>{talk.location}</td>
-                    <td>{new Date(talk.startTime).toLocaleString()}</td>
-                    <td>
-                      {talk.imageUrl ? (
-                        <a href={talk.imageUrl} target="_blank" rel="noreferrer" style={{ color: 'var(--primary)', display: 'flex', alignItems: 'center', gap: '0.25rem' }}>
-                          <ImageIcon size={16} /> View
-                        </a>
-                      ) : (
-                        <span style={{ color: 'var(--text-muted)' }}>-</span>
-                      )}
-                    </td>
-                    <td>
-                      {talk.notified ? (
-                        <span className="badge badge-success">Yes</span>
-                      ) : (
-                        <span className="badge badge-pending">No</span>
-                      )}
-                    </td>
-                    <td style={{ display: 'flex', gap: '0.5rem' }}>
+          <div style={{ display: 'flex', flexDirection: 'column', gap: '1rem' }}>
+            {talks.map(talk => (
+              <div key={talk.id} className="glass-panel" style={{ padding: '1rem', borderLeft: '4px solid var(--primary)', position: 'relative' }}>
+                <div style={{ display: 'flex', flexDirection: 'column', gap: '0.75rem' }}>
+                  
+                  {/* Top Row: Topic & Status */}
+                  <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', gap: '0.5rem' }}>
+                    <h4 style={{ fontSize: '1.1rem', fontWeight: 700, margin: 0, lineHeight: 1.2 }}>{talk.title}</h4>
+                    {talk.notified ? (
+                      <span className="badge badge-success" style={{ fontSize: '0.65rem', padding: '0.2rem 0.5rem' }}>Notified</span>
+                    ) : (
+                      <span className="badge badge-pending" style={{ fontSize: '0.65rem', padding: '0.2rem 0.5rem' }}>Draft</span>
+                    )}
+                  </div>
+                  
+                  {/* Middle Row: Details Grid */}
+                  <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '0.5rem', fontSize: '0.875rem', color: 'var(--text-muted)' }}>
+                    <div style={{ display: 'flex', alignItems: 'center', gap: '0.35rem' }}>
+                      <span style={{ opacity: 0.7, fontSize: '1rem' }}>👤</span>
+                      <span style={{ whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>{talk.speaker}</span>
+                    </div>
+                    <div style={{ display: 'flex', alignItems: 'center', gap: '0.35rem' }}>
+                      <span style={{ opacity: 0.7, fontSize: '1rem' }}>📍</span>
+                      <span style={{ whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>{talk.location}</span>
+                    </div>
+                    <div style={{ display: 'flex', alignItems: 'center', gap: '0.35rem', gridColumn: 'span 2' }}>
+                      <CalendarIcon size={14} style={{ opacity: 0.7 }} />
+                      <span>{new Date(talk.startTime).toLocaleString('en-US', { dateStyle: 'short', timeStyle: 'short' })}</span>
+                    </div>
+                  </div>
+                  
+                  <div style={{ width: '100%', height: '1px', background: 'var(--border-color)', margin: '0.25rem 0' }}></div>
+                  
+                  {/* Bottom Row: Actions */}
+                  <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
+                    {talk.imageUrl ? (
+                      <a href={talk.imageUrl} target="_blank" rel="noreferrer" style={{ color: 'var(--primary)', fontSize: '0.875rem', display: 'flex', alignItems: 'center', gap: '0.25rem', textDecoration: 'none', fontWeight: 600 }}>
+                        <ImageIcon size={16} /> View Poster
+                      </a>
+                    ) : (
+                      <span style={{ fontSize: '0.875rem', color: 'var(--text-muted)', fontStyle: 'italic' }}>No poster attached</span>
+                    )}
+                    
+                    <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
                       <button
                         onClick={() => handleNotify(talk.id)}
                         disabled={notifyingId === talk.id}
-                        className="btn"
-                        style={{ padding: '0.5rem 0.75rem', fontSize: '0.875rem', background: 'var(--accent)', border: 'none' }}
+                        style={{
+                          background: 'rgba(59, 130, 246, 0.1)', color: 'var(--accent)', border: '1px solid rgba(59, 130, 246, 0.2)', padding: '0.5rem', borderRadius: '8px', cursor: 'pointer', display: 'flex', alignItems: 'center', justifyContent: 'center'
+                        }}
                         title="Send manual notification"
                       >
-                        {notifyingId === talk.id ? (
-                          <span className="loader" style={{ width: '14px', height: '14px', borderWidth: '2px' }}></span>
-                        ) : (
-                          <Bell size={16} />
-                        )}
-                        {notifyingId === talk.id ? 'Sending...' : 'Notify'}
+                        {notifyingId === talk.id ? <span className="loader" style={{ width: '14px', height: '14px', borderWidth: '2px' }}></span> : <Bell size={16} />}
                       </button>
                       <button
                         onClick={() => handleDelete(talk.id)}
-                        className="btn btn-danger"
-                        style={{ padding: '0.5rem 0.75rem', fontSize: '0.875rem' }}
+                        style={{
+                          background: 'rgba(239, 68, 68, 0.1)', color: 'var(--danger)', border: 'none', padding: '0.5rem', borderRadius: '8px', cursor: 'pointer', display: 'flex', alignItems: 'center', justifyContent: 'center'
+                        }}
+                        title="Delete Talk"
                       >
-                        <Trash2 size={16} /> Delete
+                        <Trash2 size={16} />
                       </button>
-                    </td>
-
-                  </tr>
-                ))}
-              </tbody>
-            </table>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            ))}
           </div>
         )}
       </div>
