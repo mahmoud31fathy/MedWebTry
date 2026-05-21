@@ -11,13 +11,19 @@ interface Log {
   createdAt: string;
 }
 
-export default function ActivityLog() {
+interface ActivityLogProps {
+  limit?: number;
+  showSeeAll?: boolean;
+}
+
+export default function ActivityLog({ limit, showSeeAll = false }: ActivityLogProps = {}) {
   const [logs, setLogs] = useState<Log[]>([]);
   const [loading, setLoading] = useState(true);
 
   const fetchLogs = async () => {
     try {
-      const res = await fetch('/api/admin/logs');
+      const url = limit ? `/api/admin/logs?limit=${limit}` : '/api/admin/logs';
+      const res = await fetch(url);
       const data = await res.json();
       if (Array.isArray(data)) setLogs(data);
     } catch (error) {
@@ -35,9 +41,16 @@ export default function ActivityLog() {
 
   return (
     <div className="glass-panel" style={{ padding: '1.5rem', height: '100%', overflowY: 'auto' }}>
-      <div style={{ display: 'flex', alignItems: 'center', gap: '0.75rem', marginBottom: '1.5rem', borderBottom: '1px solid var(--border-color)', paddingBottom: '0.75rem' }}>
-        <History size={20} className="text-primary" style={{ color: 'var(--primary)' }} />
-        <h2 style={{ fontSize: '1.1rem', fontWeight: 700 }}>Activity Log</h2>
+      <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: '1.5rem', borderBottom: '1px solid var(--border-color)', paddingBottom: '0.75rem' }}>
+        <div style={{ display: 'flex', alignItems: 'center', gap: '0.75rem' }}>
+          <History size={20} className="text-primary" style={{ color: 'var(--primary)' }} />
+          <h2 style={{ fontSize: '1.1rem', fontWeight: 700 }}>Activity Log</h2>
+        </div>
+        {showSeeAll && (
+          <a href="/admin/logs" style={{ fontSize: '0.85rem', color: 'var(--primary)', fontWeight: 600, textDecoration: 'none' }}>
+            See All →
+          </a>
+        )}
       </div>
 
       {loading ? (

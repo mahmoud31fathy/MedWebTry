@@ -96,9 +96,14 @@ export default function Dashboard() {
           </div>
 
           <div>
-            <div style={{ display: 'flex', alignItems: 'center', gap: '0.75rem', marginBottom: '1.5rem' }}>
-              <Calendar size={24} style={{ color: 'var(--primary)' }} />
-              <h3 style={{ fontSize: '1.5rem', fontWeight: 700 }}>Recent Registrations</h3>
+            <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: '1.5rem' }}>
+              <div style={{ display: 'flex', alignItems: 'center', gap: '0.75rem' }}>
+                <Calendar size={24} style={{ color: 'var(--primary)' }} />
+                <h3 style={{ fontSize: '1.5rem', fontWeight: 700 }}>Recent Registrations</h3>
+              </div>
+              <a href="/admin/registrations" style={{ fontSize: '0.9rem', color: 'var(--primary)', fontWeight: 600, textDecoration: 'none' }}>
+                See All →
+              </a>
             </div>
             
             <div className="glass-panel" style={{ overflow: 'hidden', borderRadius: '20px' }}>
@@ -226,7 +231,7 @@ export default function Dashboard() {
 
           {/* Activity Log */}
           <div style={{ height: '500px' }}>
-            <ActivityLog />
+            <ActivityLog limit={6} showSeeAll={true} />
           </div>
 
         </div>

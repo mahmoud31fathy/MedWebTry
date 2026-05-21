@@ -12,7 +12,8 @@ export async function GET(req: NextRequest) {
     const notAttended = totalRegistered - totalAttended;
 
     const attendees = await prisma.attendee.findMany({
-      orderBy: { createdAt: 'desc' }
+      orderBy: { createdAt: 'desc' },
+      take: 10
     });
 
     return NextResponse.json({
